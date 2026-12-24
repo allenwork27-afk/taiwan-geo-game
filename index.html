@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="台灣小旅行" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#dff3ff" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <title>台灣小旅行！板橋出發去宜蘭｜小一注音地理遊戲</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 頂部導覽列（由 JS 渲染全注音內容） -->
+    <header id="top-bar" class="top-bar"></header>
+
+    <!-- 主要畫面容器 -->
+    <main id="main-view" class="main-view"></main>
+  </div>
+
+  <!-- 撒花慶祝特效層 -->
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <!-- 依序載入腳本（支援雙擊離線暢玩與 GitHub Pages PWA） -->
+  <script src="./js/zhuyin.js"></script>
+  <script src="./js/sound.js"></script>
+  <script src="./js/data-taiwan.js"></script>
+  <script src="./js/data-trip.js"></script>
+  <script src="./js/data-quiz.js"></script>
+  <script src="./js/map-svg.js"></script>
+  <script src="./js/app.js"></script>
+  <script>
+    // 在 HTTPS（如 GitHub Pages）環境自動啟用離線快取，進雪山隧道沒訊號也能玩！
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>

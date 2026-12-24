@@ -1,0 +1,25 @@
+{
+  "name": "台灣小旅行！板橋出發去宜蘭",
+  "short_name": "台灣小旅行",
+  "description": "專為小學一年級設計的全注音台灣地理與宜蘭旅行互動遊戲",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#dff3ff",
+  "theme_color": "#dff3ff",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

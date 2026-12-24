@@ -1,0 +1,1346 @@
+/* =========================================================
+   台灣小旅行！小一注音地理遊戲 — 繪本童趣風樣式表
+   ========================================================= */
+
+:root {
+  --bg-cream: #fffaf0;
+  --bg-sky: #e3f4ff;
+  --ocean-light: #bfe7fa;
+  --ocean-deep: #96d4f5;
+  --card-bg: #ffffff;
+  --ink-main: #2d3748;
+  --ink-soft: #5a6577;
+  --coral: #ff7043;
+  --coral-dark: #e64a19;
+  --sunny: #ffca28;
+  --sunny-dark: #f59e0b;
+  --mint: #4caf50;
+  --mint-dark: #2e7d32;
+  --blue: #42a5f5;
+  --blue-dark: #1976d2;
+  --purple: #ab47bc;
+  --purple-dark: #7b1fa2;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --shadow-card: 0 8px 24px rgba(45, 75, 110, 0.1);
+  --shadow-btn: 0 5px 0 rgba(0, 0, 0, 0.14);
+  --font-main: "BiauKai", "DFKai-SB", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  --font-ui: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Heiti TC", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: var(--font-ui);
+  color: var(--ink-main);
+  background: linear-gradient(180deg, #dff3ff 0%, #fffaf0 42%, #fff6e5 100%);
+  overflow-x: hidden;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* iPad 觸控防誤選與防連點縮放 */
+button,
+[role="button"],
+.county-group,
+.trip-station-node,
+.mode-card,
+.route-choice-card,
+.option-btn,
+.filter-pill,
+.county-pill {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+body.large-text {
+  font-size: 118%;
+}
+
+/* =========================================================
+   台灣國小標準「右側直式注音」核心樣式
+   ========================================================= */
+.zy-char {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin-right: 0.1em;
+  line-height: 1;
+}
+
+.zy-han {
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+.zy-bopo {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.05em;
+  height: 1.32em;
+  color: #4a5568;
+  font-weight: 600;
+  user-select: none;
+}
+
+.zy-col {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 0.92;
+  font-size: 0.36em;
+  min-width: 1.05em;
+}
+
+.zy-bopo.zy-cnt-1 .zy-col {
+  font-size: 0.42em;
+}
+
+.zy-bopo.zy-cnt-2 .zy-col {
+  font-size: 0.37em;
+}
+
+.zy-bopo.zy-cnt-3 .zy-col {
+  font-size: 0.33em;
+  line-height: 0.88;
+}
+
+.zy-s {
+  display: block;
+}
+
+.zy-dot {
+  display: block;
+  font-size: 1.15em;
+  line-height: 0.55;
+  margin-bottom: 0.05em;
+  color: #e53935;
+}
+
+.zy-tone {
+  display: inline-block;
+  font-size: 0.42em;
+  line-height: 1;
+  margin-left: -0.04em;
+  align-self: center;
+  transform: translateY(0.14em);
+  color: #d84315;
+  font-weight: 800;
+}
+
+/* 隱藏注音模式（給家長測試認字用） */
+body.hide-zhuyin .zy-bopo {
+  display: none;
+}
+
+/* 深色按鈕內的注音保持白色清晰 */
+.btn-primary .zy-bopo,
+.btn-primary .zy-tone,
+.btn-primary .zy-dot,
+.btn-blue .zy-bopo,
+.btn-blue .zy-tone,
+.btn-blue .zy-dot,
+.btn-green .zy-bopo,
+.btn-green .zy-tone,
+.btn-green .zy-dot,
+.btn-purple .zy-bopo,
+.btn-purple .zy-tone,
+.btn-purple .zy-dot,
+.pill-active .zy-bopo,
+.pill-active .zy-tone,
+.pill-active .zy-dot {
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* =========================================================
+   整體版面與頂部列
+   ========================================================= */
+.app-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 3px solid #ffe0b2;
+  border-radius: 22px;
+  padding: 10px 18px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 18px;
+}
+
+.brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 14px;
+  font-family: inherit;
+  color: var(--ink-main);
+  font-size: 1.35rem;
+  transition: transform 0.15s ease;
+}
+
+.brand-btn:hover {
+  transform: scale(1.03);
+}
+
+.brand-emoji {
+  font-size: 1.9rem;
+}
+
+.top-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.star-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff8e1;
+  border: 2.5px solid #ffd54f;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #b45309;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.star-counter:hover {
+  transform: translateY(-2px);
+}
+
+.icon-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #f5f7fa;
+  border: 2px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-main);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.icon-toggle:hover {
+  background: #e2e8f0;
+  transform: translateY(-1px);
+}
+
+.icon-toggle.is-on {
+  background: #e3f2fd;
+  border-color: #64b5f6;
+  color: #1565c0;
+}
+
+/* =========================================================
+   按鈕元件（大顆立體糖果按壓感，小一好點擊）
+   ========================================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 18px;
+  padding: 12px 22px;
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-btn);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.btn:hover {
+  filter: brightness(1.04);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.14);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #ff8a65 0%, #ff7043 100%);
+  color: #ffffff;
+}
+
+.btn-blue {
+  background: linear-gradient(180deg, #64b5f6 0%, #42a5f5 100%);
+  color: #ffffff;
+}
+
+.btn-green {
+  background: linear-gradient(180deg, #66bb6a 0%, #43a047 100%);
+  color: #ffffff;
+}
+
+.btn-purple {
+  background: linear-gradient(180deg, #ba68c8 0%, #9c27b0 100%);
+  color: #ffffff;
+}
+
+.btn-soft {
+  background: #ffffff;
+  color: var(--ink-main);
+  border: 2.5px solid #cbd5e1;
+  box-shadow: 0 4px 0 #cbd5e1;
+}
+
+.btn-speak {
+  background: #fff3e0;
+  color: #e65100;
+  border: 2px solid #ffb74d;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.98rem;
+  box-shadow: 0 3px 0 #ffcc80;
+}
+
+.btn-sm {
+  padding: 8px 15px;
+  font-size: 1rem;
+  border-radius: 14px;
+}
+
+/* =========================================================
+   首頁大廳 (Home)
+   ========================================================= */
+.home-hero {
+  background: linear-gradient(135deg, #fff3e0 0%, #e1f5fe 100%);
+  border: 4px solid #ffffff;
+  border-radius: 28px;
+  padding: 24px 26px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.hero-text {
+  flex: 1 1 360px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ff7043;
+  color: #ffffff;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.hero-badge .zy-bopo,
+.hero-badge .zy-tone,
+.hero-badge .zy-dot {
+  color: #ffffff;
+}
+
+.hero-title {
+  margin: 0 0 10px;
+  font-size: 2rem;
+  line-height: 1.5;
+  color: #1e3a5f;
+}
+
+.hero-desc {
+  margin: 0;
+  font-size: 1.18rem;
+  line-height: 1.85;
+  color: #334155;
+}
+
+.hero-visual {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 22px;
+  padding: 16px 22px;
+  border: 3px dashed #90caf9;
+}
+
+.hero-route-icons {
+  font-size: 2.2rem;
+  letter-spacing: 4px;
+  animation: gentleBounce 2.2s ease-in-out infinite;
+}
+
+@keyframes gentleBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.mode-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.mode-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 26px;
+  padding: 22px 22px 20px;
+  border: 3.5px solid transparent;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.mode-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(45, 75, 110, 0.16);
+}
+
+.mode-card.card-trip {
+  border-color: #ffab91;
+  background: linear-gradient(180deg, #fff8f5 0%, #ffffff 55%);
+}
+
+.mode-card.card-explore {
+  border-color: #81d4fa;
+  background: linear-gradient(180deg, #f2faff 0%, #ffffff 55%);
+}
+
+.mode-card.card-find {
+  border-color: #a5d6a7;
+  background: linear-gradient(180deg, #f3fbf4 0%, #ffffff 55%);
+}
+
+.mode-card.card-quiz {
+  border-color: #ce93d8;
+  background: linear-gradient(180deg, #fbf4fd 0%, #ffffff 55%);
+}
+
+.mode-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mode-emoji {
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.mode-ribbon {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  background: #ffe0b2;
+  color: #c2410c;
+}
+
+.mode-title {
+  font-size: 1.42rem;
+  font-weight: 800;
+  line-height: 1.5;
+  color: #1e293b;
+}
+
+.mode-desc {
+  font-size: 1.08rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+.mode-cta {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--coral-dark);
+}
+
+/* =========================================================
+   共用子頁面標題列
+   ========================================================= */
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.55rem;
+  line-height: 1.5;
+  color: #1e3a5f;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* =========================================================
+   模式一：板橋 → 羅東・蘇澳 交通探險
+   ========================================================= */
+.route-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.route-choice-card {
+  background: #ffffff;
+  border: 4px solid #e2e8f0;
+  border-radius: 26px;
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.route-choice-card:hover {
+  transform: translateY(-4px);
+}
+
+.route-choice-card.route-factory {
+  border-color: #ce93d8;
+  background: linear-gradient(180deg, #fcf5ff 0%, #ffffff 55%);
+}
+
+.route-choice-card.route-train {
+  border-color: #ffab91;
+}
+
+.route-choice-card.route-car {
+  border-color: #90caf9;
+}
+
+.trip-compare-box {
+  background: #fffde7;
+  border: 3px solid #ffe082;
+  border-radius: 22px;
+  padding: 16px 20px;
+  font-size: 1.1rem;
+  line-height: 1.85;
+}
+
+.trip-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 1.05fr) minmax(320px, 1.15fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.trip-map-card {
+  background: linear-gradient(180deg, #c6ebff 0%, #e1f5fe 100%);
+  border: 4px solid #ffffff;
+  border-radius: 26px;
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+.trip-route-svg-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 500 / 400;
+  max-width: min(560px, calc((100vh - 230px) * 500 / 400));
+  margin: 0 auto;
+}
+
+.trip-route-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.trip-map-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #90caf9;
+  border-radius: 12px;
+  padding: 2px 7px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.trip-map-label.is-current {
+  background: #fff8e1;
+  border-color: #ff7043;
+  color: #bf360c;
+  transform: translate(-50%, -50%) scale(1.08);
+  z-index: 3;
+}
+
+.trip-station-node {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.trip-station-node:hover {
+  filter: brightness(1.06);
+}
+
+.trip-vehicle-token {
+  transition: transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.stamp-tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 16px;
+}
+
+.stamp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  border: 2px dashed #cbd5e1;
+  background: #f8fafc;
+  color: #94a3b8;
+}
+
+.stamp-pill.earned {
+  border-style: solid;
+  border-color: #ff8a65;
+  background: #fff3e0;
+  color: #c2410c;
+  font-weight: 700;
+  animation: stampPop 0.4s ease;
+}
+
+@keyframes stampPop {
+  0% { transform: scale(1.4) rotate(-8deg); }
+  70% { transform: scale(0.95) rotate(2deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.trip-story-card {
+  background: #ffffff;
+  border: 3.5px solid #ffe0b2;
+  border-radius: 26px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.stop-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.stop-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #e3f2fd;
+  color: #1565c0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.stop-name {
+  margin: 0;
+  font-size: 1.55rem;
+  line-height: 1.5;
+  color: #1e293b;
+}
+
+.story-bubble {
+  background: #fffaf2;
+  border: 2.5px solid #ffe0b2;
+  border-radius: 20px;
+  padding: 14px 16px;
+  font-size: 1.18rem;
+  line-height: 1.95;
+}
+
+.geo-tip-box {
+  background: #e8f5e9;
+  border: 2.5px solid #a5d6a7;
+  border-radius: 18px;
+  padding: 12px 15px;
+  font-size: 1.08rem;
+  line-height: 1.9;
+  color: #1b5e20;
+}
+
+.mini-quiz-box {
+  background: #f3f7ff;
+  border: 2.5px solid #90caf9;
+  border-radius: 20px;
+  padding: 15px 16px;
+}
+
+.mini-quiz-q {
+  font-size: 1.16rem;
+  font-weight: 700;
+  line-height: 1.85;
+  margin-bottom: 12px;
+  color: #0d47a1;
+}
+
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-btn {
+  width: 100%;
+  text-align: left;
+  background: #ffffff;
+  border: 3px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 12px 16px;
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.65;
+  color: var(--ink-main);
+  cursor: pointer;
+  box-shadow: 0 4px 0 #cbd5e1;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: #42a5f5;
+  background: #f0f9ff;
+  transform: translateY(-2px);
+}
+
+.option-btn.is-correct {
+  background: #e8f5e9;
+  border-color: #43a047;
+  box-shadow: 0 4px 0 #43a047;
+  color: #1b5e20;
+}
+
+.option-btn.is-wrong {
+  background: #ffebee;
+  border-color: #ef5350;
+  box-shadow: 0 4px 0 #ef5350;
+  animation: gentleShake 0.35s ease;
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.feedback-banner {
+  margin-top: 12px;
+  padding: 12px 15px;
+  border-radius: 16px;
+  font-size: 1.12rem;
+  line-height: 1.85;
+  font-weight: 700;
+}
+
+.feedback-banner.ok {
+  background: #e8f5e9;
+  border: 2.5px solid #66bb6a;
+  color: #1b5e20;
+}
+
+.feedback-banner.try {
+  background: #fff8e1;
+  border: 2.5px solid #ffca28;
+  color: #92400e;
+}
+
+/* =========================================================
+   模式二＆三：台灣 22 縣市互動地圖＆找找看
+   ========================================================= */
+.map-mode-layout {
+  display: grid;
+  grid-template-columns: minmax(310px, 1.05fr) minmax(320px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.map-stage-card {
+  background: linear-gradient(180deg, #b5e4fa 0%, #d4f1ff 60%, #bae6fd 100%);
+  border: 4px solid #ffffff;
+  border-radius: 28px;
+  padding: 14px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+}
+
+.map-hover-bar {
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 16px;
+  padding: 6px 14px;
+  margin-bottom: 10px;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: #1e3a5f;
+  border: 2px solid #90caf9;
+}
+
+.map-svg-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 560 / 710;
+  max-width: min(520px, calc((100vh - 210px) * 560 / 710));
+  margin: 0 auto;
+}
+
+.taiwan-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.island-inset-box {
+  fill: rgba(255, 255, 255, 0.36);
+  stroke: #5c9ce6;
+  stroke-width: 2.2;
+  stroke-dasharray: 6 5;
+}
+
+.county-group {
+  cursor: pointer;
+  outline: none;
+}
+
+.county-path {
+  stroke: #ffffff;
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  transition: filter 0.16s ease, stroke-width 0.16s ease, opacity 0.2s ease;
+}
+
+.county-group:hover .county-path,
+.county-group:focus-visible .county-path {
+  filter: brightness(1.08) saturate(1.15);
+  stroke: #1e3a5f;
+  stroke-width: 3.2;
+}
+
+.county-group.is-selected .county-path {
+  stroke: #d84315;
+  stroke-width: 4;
+  filter: brightness(1.1) saturate(1.2);
+}
+
+.county-group.is-dimmed .county-path {
+  opacity: 0.24;
+}
+
+.county-group.is-correct-flash .county-path {
+  fill: #4caf50 !important;
+  stroke: #1b5e20;
+  stroke-width: 4.5;
+}
+
+.county-group.is-wrong-flash .county-path {
+  fill: #ef9a9a !important;
+  stroke: #c62828;
+  stroke-width: 3.5;
+}
+
+.map-label.is-dimmed {
+  opacity: 0.2;
+}
+
+.trip-dash-line {
+  animation: dashMove 18s linear infinite;
+}
+
+@keyframes dashMove {
+  to { stroke-dashoffset: -220; }
+}
+
+.map-html-overlays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.map-html-tag {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.ocean-tag {
+  font-size: 0.92rem;
+  color: #1e6091;
+  background: rgba(255, 255, 255, 0.55);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.compass-tag {
+  font-size: 0.78rem;
+  color: #1e3a5f;
+}
+
+.compass-tag.compass-n {
+  color: #d32f2f;
+}
+
+.island-tag {
+  font-size: 0.8rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid #ba68c8;
+  color: #6a1b9a;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+/* 分區篩選列 */
+.region-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 2.5px solid #cbd5e1;
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.filter-pill:hover {
+  transform: translateY(-2px);
+}
+
+.filter-pill.pill-active {
+  background: #1e88e5;
+  border-color: #1565c0;
+  color: #ffffff;
+}
+
+/* 縣市資訊小卡 */
+.county-info-card {
+  background: #ffffff;
+  border: 3.5px solid #90caf9;
+  border-radius: 26px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.county-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.county-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.county-big-icon {
+  font-size: 2.8rem;
+  line-height: 1;
+}
+
+.county-name-heading {
+  margin: 0;
+  font-size: 1.65rem;
+  line-height: 1.45;
+  color: #1e293b;
+}
+
+.region-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.special-trip-banner {
+  background: linear-gradient(90deg, #fff3e0, #ffebee);
+  border: 2.5px solid #ff8a65;
+  border-radius: 16px;
+  padding: 10px 14px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #bf360c;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.info-row {
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 12px 15px;
+  border: 2px solid #e2e8f0;
+  font-size: 1.12rem;
+  line-height: 1.9;
+}
+
+.info-row-label {
+  font-weight: 800;
+  color: #1565c0;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.county-quick-list {
+  margin-top: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 3px solid #e2e8f0;
+  border-radius: 22px;
+  padding: 14px 16px;
+}
+
+.quick-list-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #475569;
+  margin-bottom: 10px;
+}
+
+.county-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.county-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 11px;
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.county-pill:hover {
+  border-color: #42a5f5;
+  transform: translateY(-2px);
+}
+
+.county-pill.is-active {
+  background: #fff3e0;
+  border-color: #ff7043;
+  color: #bf360c;
+}
+
+.county-pill.is-done {
+  background: #f1f8e9;
+  border-color: #81c784;
+}
+
+/* =========================================================
+   模式三＆四：考驗卡片與結果慶祝畫面
+   ========================================================= */
+.quiz-stage-card {
+  background: #ffffff;
+  border: 4px solid #ce93d8;
+  border-radius: 28px;
+  padding: 24px 26px;
+  box-shadow: var(--shadow-card);
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.progress-dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.progress-dot {
+  width: 28px;
+  height: 12px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  transition: background 0.25s ease;
+}
+
+.progress-dot.done {
+  background: #66bb6a;
+}
+
+.progress-dot.current {
+  background: #ff7043;
+  width: 42px;
+}
+
+.quiz-question-text {
+  font-size: 1.42rem;
+  font-weight: 800;
+  line-height: 1.85;
+  color: #1e293b;
+  margin: 10px 0 18px;
+}
+
+.celebrate-card {
+  background: linear-gradient(180deg, #fffde7 0%, #ffffff 65%);
+  border: 4px solid #ffd54f;
+  border-radius: 28px;
+  padding: 30px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  max-width: 680px;
+  margin: 12px auto;
+}
+
+.celebrate-trophy {
+  font-size: 4.5rem;
+  line-height: 1.1;
+  animation: gentleBounce 1.5s ease-in-out infinite;
+}
+
+.celebrate-title {
+  font-size: 1.85rem;
+  margin: 10px 0;
+  color: #c2410c;
+}
+
+.celebrate-desc {
+  font-size: 1.2rem;
+  line-height: 1.9;
+  color: #475569;
+  margin-bottom: 20px;
+}
+
+/* =========================================================
+   旅行護照頁面 (Passport)
+   ========================================================= */
+.passport-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.passport-card {
+  background: #ffffff;
+  border: 3.5px solid #ffd54f;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.passport-stat {
+  font-size: 2.2rem;
+  font-weight: 900;
+  color: #e65100;
+  margin: 6px 0;
+}
+
+/* =========================================================
+   撒花特效
+   ========================================================= */
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -16px;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  animation: confettiFall 2.2s ease-out forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(620deg);
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   iPad 9.7 吋橫向（1024x768）專屬緊湊與一頁視圖優化
+   ========================================================= */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .app-shell {
+    padding: max(10px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
+  }
+
+  .top-bar {
+    padding: 8px 14px;
+    margin-bottom: 12px;
+  }
+
+  .section-header {
+    margin-bottom: 10px;
+  }
+
+  .home-hero {
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+
+  .hero-title {
+    font-size: 1.75rem;
+  }
+
+  .mode-card {
+    padding: 18px;
+  }
+
+  .trip-layout,
+  .map-mode-layout {
+    gap: 14px;
+  }
+
+  .trip-story-card,
+  .county-info-card {
+    padding: 16px 18px;
+    gap: 11px;
+  }
+
+  .option-btn {
+    padding: 12px 15px;
+    min-height: 52px;
+  }
+}
+
+/* =========================================================
+   iPad 9.7 吋直向（768x1024）與手機響應式設計
+   ========================================================= */
+@media (max-width: 860px) {
+  .mode-grid,
+  .route-picker-grid,
+  .trip-layout,
+  .map-mode-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .map-svg-wrap {
+    max-width: min(460px, 100%);
+  }
+
+  .trip-route-svg-wrap {
+    max-width: min(540px, 100%);
+  }
+
+  .hero-title {
+    font-size: 1.65rem;
+  }
+
+  .top-bar {
+    padding: 10px 14px;
+  }
+
+  .option-btn,
+  .btn,
+  .county-pill,
+  .filter-pill {
+    min-height: 46px;
+  }
+}
